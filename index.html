@@ -72,7 +72,9 @@ async function renderBoard(){const [res,live]=await Promise.all([fetchStoredResu
        if(!historical&&editableCurrentSlot){
          cell.classList.add("selectCell");const used=new Set(myInfo.used_teams||[]);const other=slot===1?myInfo.team2:myInfo.team1;const sel=makeSelect(value,other,used,true,result);sel.addEventListener("change",()=>{if(slot===1)myInfo.team1=sel.value;else myInfo.team2=sel.value});cell.appendChild(sel);
        }else if(!historical&&!eliminated&&isCurrentEditableWeek(w)&&!blockedSlot){
-         cell.textContent=value||"";
+         /* Always make a valid empty slot explicit; never leave it visually blank. */
+         cell.textContent=value||(submitted?"PICKED":"NOT PICKED");
+         if(!value&&!submitted)cell.classList.add("pending");
        }
        /* Final privacy guard: hide team names, but preserve PICKED / NOT PICKED status for valid slots. */if(false){if(blockedSlot||eliminated){cell.textContent="";cell.className="pick";}else{cell.textContent=value?"PICKED":"NOT PICKED";cell.className="pick "+(value?"picked":"pending");}}stack.appendChild(cell);
      }
