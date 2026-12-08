@@ -220,7 +220,7 @@ function render(rows,current,live,stored,currentPlayers){
      // before lock but still show whether a pick was submitted.
      if(isCurrent){
        stack.innerHTML="";
-       const out1=makeSlot("", "", true),out2=makeSlot("", "", true);
+       const out1=makeSlot(p.team1,r1,hideCurrent),out2=makeSlot(p.team2,r2,hideCurrent);
        out1.textContent=hideCurrent?(submitted.has_team1?"PICKED":"NOT PICKED"):(p.team1||"NOT PICKED");
        out2.textContent=hideCurrent?(submitted.has_team2?"PICKED":"NOT PICKED"):(p.team2||"NOT PICKED");
        stack.appendChild(out1);stack.appendChild(out2);
