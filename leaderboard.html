@@ -183,7 +183,7 @@ function render(rows,current,live,stored,currentPlayers){
    const isCurrent=w===current;
    // Before the Sunday 1 PM Eastern lock, show submission status only.
    // Never reveal another player's selected team in the current week.
-   const hideCurrent=isCurrent&&currentWeekPicksHidden()&&!rec.isOut; // Hide current-week picks until Sunday 1 PM ET, except completed games.
+   const hideCurrent=isCurrent&&currentWeekPicksHidden()&&!rec.isOut&&r1!=="WIN"&&r1!=="LOSS"&&r2!=="WIN"&&r2!=="LOSS"; // Hide current-week picks until Sunday 1 PM ET, except completed games.
    const submitted=currentPickStatus[key(rec.name)]||{};
    const allowedThisWeek=isCurrent?rec.rule.allowed:getRule(rec.name,rows,w,live,stored).allowed;
    const hideFirst=hideCurrent;
