@@ -236,6 +236,20 @@ function render(rows,current,live,stored,currentPlayers){
        stack.appendChild(out1);stack.appendChild(out2);
      }
    }
+   // WEEK 13 DISPLAY RULE: no white cells. Wins are yellow; losses and missing picks are red.
+   if(Number(w)===13){
+     [...stack.children].forEach(slot=>{
+       const teamText=String(slot.textContent||"").trim();
+       if(slot.classList.contains("win")){slot.className="pickslot win";slot.style.backgroundColor="#fff200";}
+       else if(slot.classList.contains("loss")){slot.className="pickslot loss";slot.style.backgroundColor="#ff0000";}
+       else if(teamText && teamText!=="NOT PICKED" && teamText!=="PICKED"){
+         slot.className="pickslot loss";slot.style.backgroundColor="#ff0000";
+       }else{
+         slot.className="pickslot loss";slot.style.backgroundColor="#ff0000";slot.textContent="NO PICK";
+       }
+       slot.style.color="#000";
+     });
+   }
    td.appendChild(stack);
    tr.appendChild(td);
   }
