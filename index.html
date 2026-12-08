@@ -29,7 +29,10 @@ async function renderBoard(){const [res,live]=await Promise.all([fetchStoredResu
    const tr=document.createElement("tr");const td=document.createElement("td");td.className="player";td.textContent=name;tr.appendChild(td);
    const eliminated=playerIsEliminated(name),isMine=!!myInfo&&playerKey(name)===playerKey(myInfo.name);
    for(let w=7;w<=18;w++){
-     const p=getWeekPlayer(w,name)||{},isCurrent=w===weekNumber,playerAllowedPicks=isCurrent?currentWeekAllowance(name):2;
+     const weeklyPick=getWeekPlayer(w,name)||{},isCurrent=w===weekNumber,playerAllowedPicks=isCurrent?currentWeekAllowance(name):2;
+     // Use the current leaderboard RPC as fallback when weekly history omits an OUT player's current pick.
+     const currentPick=isCurrent?(currentPlayers.find(x=>playerKey(x.name)===playerKey(name))||{}):{};
+     const p=isCurrent?{...weeklyPick,team1:weeklyPick.team1||currentPick.team1,team1_result:weeklyPick.team1_result||currentPick.team1_result,team2:weeklyPick.team2||currentPick.team2,team2_result:weeklyPick.team2_result||currentPick.team2_result}:weeklyPick;
      const hideCurrentForOthers=isCurrent&&currentWeekPicksHidden(); // Hide other players' current picks until Sunday 1 PM ET; completed-game picks may be shown.
      let survivorSlot=1;
      if(isCurrent&&playerAllowedPicks===1&&!eliminated){
