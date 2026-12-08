@@ -97,7 +97,7 @@
     "washington commanders": "LOSS",
     "wsh": "LOSS"
   },
-  "updated_at": "2026-12-08T00:49:27.692512+00:00",
+  "updated_at": "2026-12-08T11:25:35.389699+00:00",
   "weeks": {
     "1": {
       "49ers": "WIN",
@@ -487,6 +487,9 @@
       "cle": "WIN",
       "cleveland browns": "WIN",
       "commanders": "LOSS",
+      "cowboys": "LOSS",
+      "dal": "LOSS",
+      "dallas cowboys": "LOSS",
       "den": "WIN",
       "denver broncos": "WIN",
       "det": "WIN",
@@ -529,6 +532,9 @@
       "rams": "LOSS",
       "saints": "LOSS",
       "san francisco 49ers": "WIN",
+      "sea": "WIN",
+      "seahawks": "WIN",
+      "seattle seahawks": "WIN",
       "sf": "WIN",
       "steelers": "WIN",
       "tampa bay buccaneers": "WIN",
