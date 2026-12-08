@@ -228,6 +228,11 @@ function render(rows,current,live,stored,currentPlayers){
        const out1=makeSlot(p.team1,r1,hideCurrent),out2=makeSlot(p.team2,r2,hideCurrent);
        out1.textContent=hideCurrent?(submitted.has_team1?"PICKED":"NOT PICKED"):(p.team1||"NOT PICKED");
        out2.textContent=hideCurrent?(submitted.has_team2?"PICKED":"NOT PICKED"):(p.team2||"NOT PICKED");
+       // Force completed outcomes on eliminated players' current-week boxes.
+       if(!hideCurrent&&p.team1&&r1==="LOSS"){out1.className="pickslot loss";out1.style.backgroundColor="#ff0000";out1.style.color="#000";}
+       if(!hideCurrent&&p.team1&&r1==="WIN"){out1.className="pickslot win";out1.style.backgroundColor="#fff200";out1.style.color="#000";}
+       if(!hideCurrent&&p.team2&&r2==="LOSS"){out2.className="pickslot loss";out2.style.backgroundColor="#ff0000";out2.style.color="#000";}
+       if(!hideCurrent&&p.team2&&r2==="WIN"){out2.className="pickslot win";out2.style.backgroundColor="#fff200";out2.style.color="#000";}
        stack.appendChild(out1);stack.appendChild(out2);
      }
    }
