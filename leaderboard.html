@@ -135,6 +135,7 @@ function getRule(name,rows,current,live,stored){
  }
  return {allowed:Math.max(0,Math.min(2,2-failures)),out:failures>=2};
 }
+function isCurrentWeek(w,current){return Number(w)===Number(current)}
 function render(rows,current,live,stored,currentPlayers){
  const names=new Map();
  // The current Session 2 roster is authoritative. Never resurrect Session 1 names
@@ -171,7 +172,11 @@ function render(rows,current,live,stored,currentPlayers){
   const tr=document.createElement("tr");tr.className=rec.isOut?"outRow":"activeRow";
   const nm=document.createElement("td");nm.className="playerNameCell";nm.textContent=rec.name;tr.appendChild(nm);
   for(let w=7;w<=current;w++){
-   const p=(rows[w]||[]).find(x=>key(x.name)===key(rec.name))||{};
+   const weeklyPick=(rows[w]||[]).find(x=>key(x.name)===key(rec.name))||{};
+   const currentPick=(currentPlayers||[]).find(x=>key(x.name)===key(rec.name))||{};
+   // The live leaderboard RPC is the fallback source for current-week picks.
+   // Some weekly-history responses omit penalty-assigned picks for OUT players.
+   const p=isCurrentWeek(w,current)?{...weeklyPick,team1:weeklyPick.team1||currentPick.team1,team1_result:weeklyPick.team1_result||currentPick.team1_result,team2:weeklyPick.team2||currentPick.team2,team2_result:weeklyPick.team2_result||currentPick.team2_result}:weeklyPick;
    const [r1,r2]=pickResult(p,w,live,stored);
    const td=document.createElement("td");td.className="weekCell";
    const stack=document.createElement("div");stack.className="weekStack";
