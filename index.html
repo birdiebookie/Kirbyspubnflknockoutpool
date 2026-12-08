@@ -65,6 +65,12 @@ async function renderBoard(){const [res,live]=await Promise.all([fetchStoredResu
          else{cell.classList.add("loss");cell.innerHTML="<strong>MISSED</strong>"}
        }else if(eliminated&&(w===weekNumber&&alreadyOutBeforeCurrent)){
          cell.classList.add("loss");cell.innerHTML="<strong>XXX</strong><br><small>IN FOR REST OF YEAR</small>";
+       }else if(eliminated&&isCurrent&&value){
+         // Show the admin-assigned current-week penalty pick for eliminated players.
+         // Its saved result still controls the red/yellow box color.
+         cell.textContent=value;
+         if(result==="WIN")cell.classList.add("win");
+         if(result==="LOSS")cell.classList.add("loss");
        }else if(blockedSlot){
          cell.textContent="";
        }else if(result==="WIN")cell.classList.add("win");
