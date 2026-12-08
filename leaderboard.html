@@ -100,7 +100,7 @@ async function liveResults(){
  return out;
 }
 async function storedResults(){
- try{const r=await fetch("./nfl-results.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return{};const j=await r.json();return j.results||j.weeks||j||{}}catch(e){return{}}
+ try{const r=await fetch("./nfl-results.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return{};const j=await r.json();return j}catch(e){return{}}
 }
 function pickResult(p,week,live,stored){
  let r1="",r2="";
