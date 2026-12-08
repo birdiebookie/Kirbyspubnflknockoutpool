@@ -63,14 +63,14 @@ async function renderBoard(){const [res,live]=await Promise.all([fetchStoredResu
        }else if(historical){
          if(value){if(result==="WIN")cell.classList.add("win");else if(result==="LOSS")cell.classList.add("loss");cell.textContent=value}
          else{cell.classList.add("loss");cell.innerHTML="<strong>MISSED</strong>"}
-       }else if(eliminated&&(w===weekNumber&&alreadyOutBeforeCurrent)){
-         cell.classList.add("loss");cell.innerHTML="<strong>XXX</strong><br><small>IN FOR REST OF YEAR</small>";
        }else if(eliminated&&isCurrent&&value){
-         // Show the admin-assigned current-week penalty pick for eliminated players.
-         // Its saved result still controls the red/yellow box color.
+         // Always show a saved current-week penalty pick (for example Dolphins)
+         // before the generic OUT marker. The saved result controls its color.
          cell.textContent=value;
          if(result==="WIN")cell.classList.add("win");
          if(result==="LOSS")cell.classList.add("loss");
+       }else if(eliminated&&(w===weekNumber&&alreadyOutBeforeCurrent)){
+         cell.classList.add("loss");cell.innerHTML="<strong>XXX</strong><br><small>IN FOR REST OF YEAR</small>";
        }else if(blockedSlot){
          cell.textContent="";
        }else if(result==="WIN")cell.classList.add("win");
