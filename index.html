@@ -56,7 +56,7 @@ async function renderBoard(){const [res,live]=await Promise.all([fetchStoredResu
        const alreadyOutBeforeCurrent=expectedPicksForWeek(name,weekNumber,res,live)===0;
        const editableCurrentSlot=!historical&&isCurrentEditableWeek(w)&&!eliminated&&isMine&&!blockedSlot;
        const cell=document.createElement("div");cell.className="pick";
-       if(hideCurrentForOthers&&!isMine&&!eliminated){
+       if(hideCurrentForOthers&&!isMine&&!eliminated&&result!=="WIN"&&result!=="LOSS"){
          /* Show submission status only; never reveal the selected team before lock. */
          if(blockedSlot||eliminated)cell.textContent="";
          else cell.textContent=submitted?"PICKED":"NOT PICKED";
