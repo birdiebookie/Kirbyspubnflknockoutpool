@@ -76,6 +76,9 @@ async function renderBoard(){const [res,live]=await Promise.all([fetchStoredResu
          cell.textContent=value||(submitted?"PICKED":"NOT PICKED");
          if(!value&&!submitted)cell.classList.add("pending");
        }
+       // Apply completed-game colors last so no later display branch can leave a winner white.
+       if(value&&result==="WIN")cell.classList.add("win");
+       if(value&&result==="LOSS")cell.classList.add("loss");
        /* Final privacy guard: hide team names, but preserve PICKED / NOT PICKED status for valid slots. */if(false){if(blockedSlot||eliminated){cell.textContent="";cell.className="pick";}else{cell.textContent=value?"PICKED":"NOT PICKED";cell.className="pick "+(value?"picked":"pending");}}stack.appendChild(cell);
      }
      weekCell.appendChild(stack);tr.appendChild(weekCell);
