@@ -88,6 +88,11 @@ async function renderBoard(){const [res,live]=await Promise.all([fetchStoredResu
        // Apply completed-game colors last so no later display branch can leave a winner white.
        if(value&&result==="WIN")cell.classList.add("win");
        if(value&&result==="LOSS")cell.classList.add("loss");
+       // WEEK 13 DISPLAY RULE: no white cells. Wins are yellow; losses and missing picks are red.
+       if(Number(w)===13){
+         if(value){cell.classList.remove("win","loss","pending","future");cell.classList.add(result==="WIN"?"win":"loss");}
+         else{cell.classList.remove("win","pending","future");cell.classList.add("loss");cell.textContent="NO PICK";}
+       }
        /* Final privacy guard: hide team names, but preserve PICKED / NOT PICKED status for valid slots. */if(false){if(blockedSlot||eliminated){cell.textContent="";cell.className="pick";}else{cell.textContent=value?"PICKED":"NOT PICKED";cell.className="pick "+(value?"picked":"pending");}}stack.appendChild(cell);
      }
      weekCell.appendChild(stack);tr.appendChild(weekCell);
