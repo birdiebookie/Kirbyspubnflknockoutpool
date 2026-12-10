@@ -1,1 +1,1 @@
-Trigger a fresh GitHub Pages publish of the current main branch. No application data or picks are changed.
+Trigger a fresh GitHub Pages publish of the current main branch after the Week 14 pick-entry fix. No application data or picks are changed.
