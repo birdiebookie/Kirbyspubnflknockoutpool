@@ -97,7 +97,7 @@
     "washington commanders": "LOSS",
     "wsh": "LOSS"
   },
-  "updated_at": "2026-12-15T02:45:50.663360+00:00",
+  "updated_at": "2026-12-15T22:14:18.073016+00:00",
   "weeks": {
     "1": {
       "49ers": "WIN",
@@ -587,6 +587,9 @@
       "houston texans": "LOSS",
       "ind": "WIN",
       "indianapolis colts": "WIN",
+      "jacksonville jaguars": "WIN",
+      "jaguars": "WIN",
+      "jax": "WIN",
       "jets": "LOSS",
       "kansas city chiefs": "LOSS",
       "kc": "LOSS",
@@ -614,6 +617,8 @@
       "patriots": "LOSS",
       "phi": "LOSS",
       "philadelphia eagles": "LOSS",
+      "pit": "LOSS",
+      "pittsburgh steelers": "LOSS",
       "raiders": "LOSS",
       "rams": "LOSS",
       "ravens": "LOSS",
@@ -623,6 +628,7 @@
       "seahawks": "WIN",
       "seattle seahawks": "WIN",
       "sf": "WIN",
+      "steelers": "LOSS",
       "tampa bay buccaneers": "WIN",
       "tb": "WIN",
       "ten": "LOSS",
