@@ -8,11 +8,8 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 NOW = datetime.now(ET)
 
-# GitHub Actions checks at 13:00 and 14:00 UTC so this stays at 9:00 AM
-# Eastern through daylight-saving changes. Only the 9 AM Eastern run updates.
-if NOW.hour != 9:
-    print(f"Skipping odds update; Eastern time is {NOW:%Y-%m-%d %H:%M}.")
-    raise SystemExit(0)
+# Always run when GitHub Actions starts this job, including manual and retry runs.
+# The previous hour guard silently skipped valid runs outside 9 AM Eastern.
 
 TEAM_NAMES = {
     "ARI": "Cardinals", "ATL": "Falcons", "BAL": "Ravens", "BUF": "Bills",
@@ -42,6 +39,8 @@ week_numbers = [
     if (event.get("week") or {}).get("number") is not None
 ]
 target_week = min(week_numbers) if week_numbers else None
+if target_week is None:
+    raise RuntimeError("ESPN returned no NFL week number; keeping the existing odds file.")
 print(f"Using ESPN NFL week {target_week}.")
 
 spreads = {}
@@ -126,6 +125,12 @@ for event in events:
 
         spreads[TEAM_NAMES[home_abbr]] = home_spread
         spreads[TEAM_NAMES[away_abbr]] = away_spread
+
+if len(spreads) < 24:
+    raise RuntimeError(
+        f"ESPN returned only {len(spreads)} team spreads for Week {target_week}; "
+        "refusing to replace the last valid odds file."
+    )
 
 output = {
     "updated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
