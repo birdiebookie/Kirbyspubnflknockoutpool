@@ -2,11 +2,13 @@ name: Update ESPN NFL Odds
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/update-odds.py"
+      - ".github/workflows/update-espn-odds.yml"
   schedule:
-    # GitHub cron is UTC. These two runs cover 9:00 AM Eastern in both
-    # daylight-saving and standard time; the script only updates at 9 AM ET.
-    - cron: "0 13 * * *"
-    - cron: "0 14 * * *"
+    # Run every six hours. The updater no longer silently skips outside 9 AM ET.
+    - cron: "0 */6 * * *"
 
 permissions:
   contents: write
