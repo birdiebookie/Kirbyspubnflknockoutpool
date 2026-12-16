@@ -22,17 +22,22 @@ TEAM_NAMES = {
     "SEA": "Seahawks", "TB": "Buccaneers", "TEN": "Titans", "WSH": "Commanders",
 }
 
-# ESPN limits scoreboard date-range queries; a seven-day window covers the
-# full upcoming NFL slate without triggering HTTP 400. Use ESPN's week number.
-start = NOW.strftime("%Y%m%d")
-end = (NOW + timedelta(days=7)).strftime("%Y%m%d")
-url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={start}-{end}&limit=100"
-req = Request(url, headers={"User-Agent": "KirbysKnockoutPool/1.0"})
+# Query one calendar day at a time. ESPN rejects the date-range URL used by
+# the old script with HTTP 400, so gather the next eight days individually.
+events_by_id = {}
+for offset in range(8):
+    day = (NOW + timedelta(days=offset)).strftime("%Y%m%d")
+    url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={day}&limit=100"
+    req = Request(url, headers={"User-Agent": "KirbysKnockoutPool/1.0"})
+    with urlopen(req, timeout=30) as response:
+        data = json.load(response)
+    for event in data.get("events", []):
+        event_id = str(event.get("id") or f"{day}-{event.get('name', '')}")
+        events_by_id[event_id] = event
 
-with urlopen(req, timeout=30) as response:
-    data = json.load(response)
-
-events = data.get("events", [])
+events = list(events_by_id.values())
+if not events:
+    raise RuntimeError("ESPN returned no NFL games; keeping the existing odds file.")
 week_numbers = [
     (event.get("week") or {}).get("number")
     for event in events
