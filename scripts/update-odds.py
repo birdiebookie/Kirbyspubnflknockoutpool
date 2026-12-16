@@ -22,10 +22,10 @@ TEAM_NAMES = {
     "SEA": "Seahawks", "TB": "Buccaneers", "TEN": "Titans", "WSH": "Commanders",
 }
 
-# Look far enough ahead to catch next week's Thursday lines after the current
-# week ends, but use ESPN's week number so we never mix two weeks together.
+# ESPN limits scoreboard date-range queries; a seven-day window covers the
+# full upcoming NFL slate without triggering HTTP 400. Use ESPN's week number.
 start = NOW.strftime("%Y%m%d")
-end = (NOW + timedelta(days=13)).strftime("%Y%m%d")
+end = (NOW + timedelta(days=7)).strftime("%Y%m%d")
 url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={start}-{end}&limit=100"
 req = Request(url, headers={"User-Agent": "KirbysKnockoutPool/1.0"})
 
