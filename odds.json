@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-20T11:16:27.236132Z",
-  "updated_et": "December 20, 2026 at 6:16 AM ET",
+  "updated_at": "2026-12-20T16:24:46.472679Z",
+  "updated_et": "December 20, 2026 at 11:24 AM ET",
   "source": "ESPN",
   "week": 15,
   "spreads": {
     "Bengals": -3.0,
-    "Broncos": -7.0,
+    "Broncos": -6.5,
     "Browns": 2.5,
     "Buccaneers": -6.5,
     "Cardinals": 4.5,
     "Chiefs": -10.5,
-    "Colts": -1.5,
+    "Colts": 1.5,
     "Commanders": -5.5,
     "Cowboys": 3.5,
     "Dolphins": 13.5,
@@ -18,17 +18,17 @@
     "Giants": -2.5,
     "Jaguars": 4.5,
     "Jets": -4.5,
-    "Lions": 4.5,
+    "Lions": 3.5,
     "Packers": -13.5,
     "Panthers": 3.0,
     "Patriots": 10.5,
-    "Raiders": 7.0,
+    "Raiders": 6.5,
     "Rams": -3.5,
     "Ravens": 2.5,
     "Saints": 6.5,
     "Steelers": -2.5,
     "Texans": -4.5,
-    "Titans": 1.5,
-    "Vikings": -4.5
+    "Titans": -1.5,
+    "Vikings": -3.5
   }
 }
