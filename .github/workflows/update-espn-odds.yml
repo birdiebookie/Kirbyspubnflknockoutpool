@@ -1,4 +1,4 @@
-name: Update ESPN NFL Odds
+name: Validate FanDuel NFL Odds Snapshot
 
 on:
   workflow_dispatch:
@@ -7,30 +7,18 @@ on:
       - "scripts/update-odds.py"
       - ".github/workflows/update-espn-odds.yml"
   schedule:
-    # Run every six hours. The updater no longer silently skips outside 9 AM ET.
+    # Validate the saved FanDuel snapshot without replacing it with ESPN lines.
     - cron: "0 */6 * * *"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  update-odds:
+  validate-odds:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Update odds from ESPN
+      - name: Validate FanDuel snapshot (do not overwrite with ESPN)
         run: python scripts/update-odds.py
-
-      - name: Commit updated odds
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- odds.json; then
-            echo "No odds changes to commit."
-            exit 0
-          fi
-          git add odds.json
-          git commit -m "Update ESPN NFL odds"
-          git push
