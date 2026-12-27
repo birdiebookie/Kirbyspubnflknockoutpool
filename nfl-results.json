@@ -97,7 +97,7 @@
     "washington commanders": "LOSS",
     "wsh": "LOSS"
   },
-  "updated_at": "2026-12-26T22:43:57.003413+00:00",
+  "updated_at": "2026-12-27T01:58:31.664578+00:00",
   "weeks": {
     "1": {
       "49ers": "WIN",
@@ -733,12 +733,16 @@
     },
     "16": {
       "bears": "WIN",
+      "bengals": "WIN",
       "bills": "WIN",
       "broncos": "LOSS",
       "buf": "WIN",
       "buffalo bills": "WIN",
       "chi": "WIN",
       "chicago bears": "WIN",
+      "cin": "WIN",
+      "cincinnati bengals": "WIN",
+      "colts": "LOSS",
       "den": "LOSS",
       "denver broncos": "LOSS",
       "eagles": "LOSS",
@@ -746,6 +750,8 @@
       "green bay packers": "LOSS",
       "hou": "WIN",
       "houston texans": "WIN",
+      "ind": "LOSS",
+      "indianapolis colts": "LOSS",
       "lar": "LOSS",
       "los angeles rams": "LOSS",
       "packers": "LOSS",
